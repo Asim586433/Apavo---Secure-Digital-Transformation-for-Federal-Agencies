@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Apavo - Delivering Secure Digital Transformation for Federal Agencies. We help government agencies modernize, secure, and scale their technology.">
+    <title>Apavo | Secure Digital Transformation for Federal Agencies</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.5rem; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #0056b3;
+            margin: 1rem auto 0;
+        }
+
+        /* Header */
+        .site-header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0056b3;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #1a1a2e;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #1a1a2e;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #0056b3;
+        }
+
+        .header-contact .phone-link {
+            text-decoration: none;
+            color: #0056b3;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0a2540 0%, #1a4a7a 100%);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #0056b3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #003d82;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,86,179,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+
+        .stats-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0056b3;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Accordion Styles */
+        .accordion-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .accordion-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .accordion-lane {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .accordion-item {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem;
+            cursor: pointer;
+            background: #f8f9fa;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .accordion-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: transform 0.3s;
+            color: #0056b3;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 1.25rem;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            padding: 1.25rem;
+        }
+
+        .accordion-content ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .accordion-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Past Performance */
+        .past-performance {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .performance-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .performance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .performance-card h3 {
+            color: #0056b3;
+            margin-bottom: 1rem;
+        }
+
+        .performance-year {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #0056b3;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Brand Pillars */
+        .brand-pillars {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .pillar {
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .pillar:nth-child(1) { animation-delay: 0.1s; }
+        .pillar:nth-child(2) { animation-delay: 0.2s; }
+        .pillar:nth-child(3) { animation-delay: 0.3s; }
+        .pillar:nth-child(4) { animation-delay: 0.4s; }
+
+        .pillar-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .team-member:nth-child(1) { animation-delay: 0.1s; }
+        .team-member:nth-child(2) { animation-delay: 0.2s; }
+        .team-member:nth-child(3) { animation-delay: 0.3s; }
+
+        .member-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .member-title {
+            color: #0056b3;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-bio {
+            color: #666;
+            font-size: 0.9rem;
+            max-width: 300px;
+            margin: 1rem auto 0;
+        }
+
+        /* Capability Badges */
+        .capability-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .capability-badges span {
+            background: #f0f0f0;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            color: #0056b3;
+        }
+
+        /* Company Overview */
+        .company-overview {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .overview-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .overview-content h2 {
+            text-align: center;
+        }
+
+        .overview-content h3 {
+            margin-top: 2rem;
+            color: #0056b3;
+        }
+
+        .values-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .values-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .values-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #0056b3;
+            font-weight: bold;
+        }
+
+        /* Contact Form */
+        .contact-cta {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-cta h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            text-align: left;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0056b3;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .form-message .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .form-message .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        /* Capability Statement Button */
+        .capability-statement {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0a2540 0%, #1a4a7a 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: #1a1a2e;
+            color: #999;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #0056b3;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: #1a1a2e;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .stats-wrapper,
+            .pillars-grid,
+            .team-grid,
+            .performance-grid,
+            .accordion-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            
+            .stats-wrapper,
+            .pillars-grid,
+            .team-grid,
+            .performance-grid,
+            .accordion-container,
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .mobile-menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .mobile-menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal */
+        .stat-item, .performance-card, .team-member, .pillar {
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .stat-item.visible, .performance-card.visible, .team-member.visible, .pillar.visible {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="#home" class="logo">Apavo<span>.</span></a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#capabilities">Capabilities</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-contact">
+                <a href="tel:5551234567" class="phone-link">(555) 123-4567</a>
+                <button class="mobile-menu-toggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Delivering Secure Digital Transformation for Federal Agencies</h1>
+                <p class="hero-subtitle">We help government agencies modernize, secure, and scale their technology.</p>
+                <div class="hero-buttons">
+                    <a href="#capabilities" class="btn btn-primary">View Capabilities</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Grid -->
+    <section class="stats-grid">
+        <div class="container">
+            <div class="stats-wrapper">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Federal Projects Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Accordion Section -->
+    <section id="capabilities" class="accordion-section">
+        <div class="container">
+            <h2 class="section-title">Our Core Capabilities</h2>
+            <div class="accordion-container">
+                <div class="accordion-lane">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>🔒 Cybersecurity</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Comprehensive cybersecurity solutions including risk assessment, continuous monitoring, incident response, and compliance management for federal agencies.</p>
+                            <ul>
+                                <li>Risk Assessment & Management</li>
+                                <li>Continuous Diagnostics and Mitigation (CDM)</li>
+                                <li>Incident Response & Forensics</li>
+                                <li>Compliance Automation (NIST, FISMA, FedRAMP)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>☁️ Cloud Solutions</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>End-to-end cloud migration, optimization, and management services across AWS GovCloud, Azure Government, and Google Public Sector.</p>
+                            <ul>
+                                <li>Cloud Migration & Modernization</li>
+                                <li>Multi-Cloud Management</li>
+                                <li>DevOps & Infrastructure as Code</li>
+                                <li>Cloud Cost Optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-lane">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>💻 Software Development</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Custom software solutions built with modern frameworks, following federal security and accessibility standards.</p>
+                            <ul>
+                                <li>Custom Web & Mobile Applications</li>
+                                <li>API Development & Integration</li>
+                                <li>Legacy System Modernization</li>
+                                <li>CI/CD Pipeline Implementation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>🤖 Data & AI</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Advanced analytics, machine learning, and AI solutions to derive insights and automate decision-making.</p>
+                            <ul>
+                                <li>Data Warehousing & Lake Formation</li>
+                                <li>Machine Learning & Predictive Analytics</li>
+                                <li>Natural Language Processing</li>
+                                <li>Business Intelligence Dashboards</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-lane">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>🔄 IT Modernization</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Legacy system modernization, digital transformation strategy, and enterprise architecture redesign.</p>
+                            <ul>
+                                <li>Legacy System Assessment</li>
+                                <li>Digital Transformation Strategy</li>
+                                <li>Enterprise Architecture</li>
+                                <li>IT Service Management (ITSM)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>📊 Program Management</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Expert program and project management following PMI standards and federal acquisition regulations.</p>
+                            <ul>
+                                <li>PMO Setup & Governance</li>
+                                <li>Agile Transformation</li>
+                                <li>Risk Management</li>
+                                <li>Federal Compliance Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="capability-statement">
+                <button class="btn btn-primary" onclick="downloadPDF()">📄 Download Capability Statement (PDF)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Performance Section -->
+    <section class="past-performance">
+        <div class="container">
+            <h2 class="section-title">Past Performance</h2>
+            <div class="performance-grid">
+                <div class="performance-card">
+                    <h3>DHS Cloud Migration</h3>
+                    <p>Successfully migrated 200+ applications to AWS GovCloud with zero downtime.</p>
+                    <span class="performance-year">2023</span>
+                </div>
+                <div class="performance-card">
+                    <h3>DoD Cybersecurity Framework</h3>
+                    <p>Implemented NIST CSF compliance across 15 major defense systems.</p>
+                    <span class="performance-year">2022</span>
+                </div>
+                <div class="performance-card">
+                    <h3>VA Data Analytics Platform</h3>
+                    <p>Built AI-powered analytics platform serving 500,000+ veterans.</p>
+                    <span class="performance-year">2023</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="company-overview">
+        <div class="container">
+            <div class="overview-content">
+                <h2>About Apavo</h2>
+                <p>Founded in 2008, Apavo has grown into a premier provider of secure digital transformation solutions for federal agencies. Our name, derived from "Apavo" meaning "to secure" in Latin, reflects our unwavering commitment to protecting and advancing government technology infrastructure.</p>
+                
+                <p>With over 50 successful federal projects delivered and 98% client satisfaction, we've earned a reputation for technical excellence, security-first thinking, and mission-focused execution. Our team combines deep federal experience with cutting-edge technology expertise to solve our nation's most complex challenges.</p>
+                
+                <h3>Our Mission</h3>
+                <p>To empower federal agencies with secure, innovative technology solutions that enhance mission effectiveness and serve the American people.</p>
+                
+                <h3>Our Values</h3>
+                <ul class="values-list">
+                    <li><strong>Integrity First:</strong> We operate with unwavering ethical standards and transparency.</li>
+                    <li><strong>Security Excellence:</strong> Protection of government data is our highest priority.</li>
+                    <li><strong>Innovation Driven:</strong> We continuously explore emerging technologies to solve complex challenges.</li>
+                    <li><strong>Mission Success:</strong> Your agency's success is our success.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">👨‍💼</div>
+                    <h3>John Carter</h3>
+                    <p class="member-title">Chief Executive Officer</p>
+                    <p class="member-bio">Former federal CIO with 20+ years of government technology leadership experience.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">👩‍💼</div>
+                    <h3>Sarah Mitchell</h3>
+                    <p class="member-title">Director of Operations</p>
+                    <p class="member-bio">Expert in federal program management and operational excellence.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">👨‍💻</div>
+                    <h3>David Lee</h3>
+                    <p class="member-title">Technical Director</p>
+                    <p class="member-bio">Cloud architect and cybersecurity expert with 15+ years of federal experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-cta">
+        <div class="container">
+            <h2>Ready to Transform Your Agency?</h2>
+            <p>Contact us today to discuss how Apavo can help achieve your mission.</p>
+            
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="How can we help?" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+                <div class="form-message"></div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- Brand Pillars Band -->
+<section class="brand-pillars">
+    <div class="container">
+        <div class="pillars-grid">
+            <div class="pillar">
+                <div class="pillar-icon">🔒</div>
+                <h3>Security First</h3>
+                <p>FedRAMP compliant solutions with zero-trust architecture</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-icon">🎯</div>
+                <h3>Mission Focused</h3>
+                <p>Aligned with federal agency goals and objectives</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-icon">⚡</div>
+                <h3>Scalable Solutions</h3>
+                <p>Enterprise-grade technology that grows with you</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-icon">🤝</div>
+                <h3>Long-Term Partnership</h3>
+                <p>Committed to your success beyond the contract</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>About Apavo</h4>
+                <p>Delivering secure digital transformation for federal agencies since 2008.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="contact-info">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#capabilities">Capabilities</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li>📧 <a href="mailto:info@apavo.com">info@apavo.com</a></li>
+                    <li>📞 <a href="tel:5551234567">(555) 123-4567</a></li>
+                    <li>📍 1234 K Street NW, Washington, DC 20005</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Apavo. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Accordion Functionality
+    function initAccordions() {
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            
+            header.addEventListener('click', () => {
+                // Close other items in same lane
+                const parentLane = item.closest('.accordion-lane');
+                if (parentLane) {
+                    const siblings = parentLane.querySelectorAll('.accordion-item');
+                    siblings.forEach(sibling => {
+                        if (sibling !== item && sibling.classList.contains('active')) {
+                            sibling.classList.remove('active');
+                        }
+                    });
+                }
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+    }
+    
+    // Mobile Menu Toggle
+    function initMobileMenu() {
+        const mobileToggle = document.querySelector('.mobile-menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle && navMenu) {
+            mobileToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.classList.toggle('active');
+            });
+        }
+    }
+    
+    // Smooth Scroll for Anchor Links
+    function initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    const navMenu = document.querySelector('.nav-menu');
+                    const mobileToggle = document.querySelector('.mobile-menu-toggle');
+                    if (navMenu && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileToggle.classList.remove('active');
+                    }
+                }
+            });
+        });
+    }
+    
+    // Active Navigation on Scroll
+    function initActiveNav() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    }
+    
+    // Scroll Reveal Animation
+    function initScrollReveal() {
+        const elements = document.querySelectorAll('.stat-item, .performance-card, .team-member, .pillar');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        elements.forEach(el => observer.observe(el));
+    }
+    
+    // Contact Form Handler
+    function initContactForm() {
+        const contactForm = document.getElementById('contact-form');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const messageDiv = this.querySelector('.form-message');
+                
+                // Get reCAPTCHA response
+                const recaptchaResponse = grecaptcha.getResponse();
+                if (!recaptchaResponse) {
+                    messageDiv.innerHTML = '<div class="error">Please complete the reCAPTCHA</div>';
+                    return;
+                }
+                
+                // Get form data
+                const formData = new FormData(this);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const message = formData.get('message');
+                
+                // Disable button and show loading
+                submitBtn.disabled = true;
+                submitBtn.classList.add('loading');
+                messageDiv.innerHTML = '<div class="loading">Sending...</div>';
+                
+                // Simulate form submission (replace with actual API endpoint)
+                setTimeout(() => {
+                    // Success response
+                    messageDiv.innerHTML = '<div class="success">✓ Thank you for contacting us! We\'ll respond within 24 hours.</div>';
+                    contactForm.reset();
+                    grecaptcha.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('loading');
+                    
+                    // Clear success message after 5 seconds
+                    setTimeout(() => {
+                        if (messageDiv.querySelector('.success')) {
+                            messageDiv.innerHTML = '';
+                        }
+                    }, 5000);
+                }, 1500);
+            });
+        }
+    }
+    
+    // PDF Download Function
+    function downloadPDF() {
+        // Create a simple PDF blob
+        const content = `
+            APAVO CAPABILITY STATEMENT
+            ============================
+            
+            Core Capabilities:
+            1. Cybersecurity
+            2. Cloud Solutions
+            3. Software Development
+            4. Data & AI
+            5. IT Modernization
+            6. Program Management
+            
+            Contact: info@apavo.com | (555) 123-4567
+            Washington, DC
+        `;
+        
+        const blob = new Blob([content], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Apavo-Capability-Statement.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        // Show success message
+        alert('Capability statement downloaded successfully!');
+    }
+    
+    // Initialize all functions
+    document.addEventListener('DOMContentLoaded', function() {
+        initAccordions();
+        initMobileMenu();
+        initSmoothScroll();
+        initActiveNav();
+        initScrollReveal();
+        initContactForm();
+    });
+    
+    // Make downloadPDF available globally
+    window.downloadPDF = downloadPDF;
+</script>
+
+</body>
+</html>
